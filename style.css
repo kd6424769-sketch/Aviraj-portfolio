@@ -1,0 +1,1098 @@
+/* ================================================================
+   style.css — Aviraj Kumar Portfolio
+   Step-by-step, fully commented CSS
+
+   TABLE OF CONTENTS:
+   STEP 1  — CSS Variables (design tokens)
+   STEP 2  — Reset & Base Styles
+   STEP 3  — Scrollbar
+   STEP 4  — Noise texture overlay
+   STEP 5  — Keyframe Animations
+   STEP 6  — Navigation Bar
+   STEP 7  — Mobile Navigation
+   STEP 8  — Reusable Section Utilities
+   STEP 9  — Hero Section
+   STEP 10 — About Section
+   STEP 11 — Skills Section
+   STEP 12 — Projects Section
+   STEP 13 — Resume Section
+   STEP 14 — Contact Section
+   STEP 15 — Footer
+   STEP 16 — Scroll Reveal Animation
+   STEP 17 — Responsive / Mobile (max-width: 900px)
+================================================================ */
+
+
+/* ----------------------------------------------------------------
+   STEP 1 — CSS VARIABLES (Design Tokens)
+   Define all colors, fonts, and reusable values as variables.
+   Use var(--name) anywhere in the file to reference them.
+---------------------------------------------------------------- */
+:root {
+  /* Background shades (darkest → slightly lighter) */
+  --bg:      #090c10;
+  --bg2:     #0d1117;
+  --bg3:     #111820;
+  --card:    #131c27;
+
+  /* Border color */
+  --border:  rgba(255, 255, 255, 0.07);
+
+  /* Accent colors */
+  --cyan:    #00d4ff;
+  --cyan2:   #00aacc;
+  --green:   #39ff8e;
+  --purple:  #7c5cfc;
+
+  /* Text colors */
+  --text:    #e8edf3;
+  --muted:   #7a8899;
+
+  /* Font families */
+  --font-head: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+
+/* ----------------------------------------------------------------
+   STEP 2 — RESET & BASE STYLES
+   Remove default browser margins/padding. Set box-sizing
+   so padding doesn't expand element widths.
+---------------------------------------------------------------- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth; /* Smooth scrolling for anchor links */
+}
+
+body {
+  background:    var(--bg);
+  color:         var(--text);
+  font-family:   var(--font-body);
+  font-size:     16px;
+  line-height:   1.7;
+  overflow-x:    hidden; /* Prevent horizontal scroll from blobs */
+}
+
+
+/* ----------------------------------------------------------------
+   STEP 3 — CUSTOM SCROLLBAR
+   Style the browser scrollbar (webkit browsers: Chrome, Edge)
+---------------------------------------------------------------- */
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--cyan2); border-radius: 3px; }
+
+
+/* ----------------------------------------------------------------
+   STEP 4 — NOISE TEXTURE OVERLAY
+   A subtle grain texture applied to the entire page via
+   an SVG filter on a fixed ::before pseudo-element.
+   pointer-events: none so it doesn't block clicks.
+---------------------------------------------------------------- */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+
+/* ----------------------------------------------------------------
+   STEP 5 — KEYFRAME ANIMATIONS
+   Reusable @keyframe definitions used throughout the file.
+---------------------------------------------------------------- */
+
+/* Blobs slowly drift around */
+@keyframes drift {
+  from { transform: translate(0, 0)   scale(1); }
+  to   { transform: translate(40px, 30px) scale(1.08); }
+}
+
+/* Avatar ring spins 360° */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Floating badges bob up and down */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+/* Green dot pulses (availability indicator) */
+@keyframes pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0   rgba(57, 255, 142, 0.5); }
+  50%       { opacity: 0.7; box-shadow: 0 0 0 6px rgba(57, 255, 142, 0); }
+}
+
+/* Hero elements fade up on page load */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ----------------------------------------------------------------
+   STEP 6 — NAVIGATION BAR
+   Fixed to top, glass blur effect, logo + links
+---------------------------------------------------------------- */
+#navbar {
+  position:        fixed;
+  top: 0; left: 0; right: 0;
+  z-index:         1000;
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  padding:         1.1rem 4rem;
+  background:      rgba(9, 12, 16, 0.82);
+  backdrop-filter: blur(18px);          /* frosted glass */
+  border-bottom:   1px solid var(--border);
+  transition:      all 0.3s;
+}
+
+/* Logo */
+.nav-logo {
+  font-family:    var(--font-head);
+  font-size:      1.4rem;
+  font-weight:    800;
+  letter-spacing: -0.5px;
+  color:          var(--cyan);
+}
+.nav-logo span { color: var(--text); } /* The "." is white */
+
+/* Desktop nav links */
+.nav-links {
+  display:    flex;
+  gap:        2.2rem;
+  list-style: none;
+}
+.nav-links a {
+  color:           var(--muted);
+  text-decoration: none;
+  font-size:       0.88rem;
+  font-weight:     500;
+  letter-spacing:  0.5px;
+  text-transform:  uppercase;
+  transition:      color 0.25s;
+}
+.nav-links a:hover,
+.nav-links a.active { color: var(--cyan); }
+
+/* Hamburger button (3 lines) — hidden on desktop */
+.hamburger {
+  display:    none;
+  flex-direction: column;
+  gap:        5px;
+  cursor:     pointer;
+  background: none;
+  border:     none;
+}
+.hamburger span {
+  width:         24px;
+  height:        2px;
+  background:    var(--text);
+  border-radius: 2px;
+  transition:    all 0.3s;
+}
+
+
+/* ----------------------------------------------------------------
+   STEP 7 — MOBILE NAVIGATION (dropdown)
+   Hidden by default; shown when JS adds class "open"
+---------------------------------------------------------------- */
+.nav-mobile {
+  display:         none;          /* hidden by default */
+  position:        fixed;
+  top:             64px;
+  left: 0; right: 0;
+  background:      rgba(9, 12, 16, 0.98);
+  backdrop-filter: blur(20px);
+  border-bottom:   1px solid var(--border);
+  flex-direction:  column;
+  align-items:     center;
+  padding:         1.5rem 0;
+  gap:             1.2rem;
+  z-index:         999;
+}
+.nav-mobile.open { display: flex; } /* JS adds this class */
+
+.nav-mobile a {
+  color:           var(--muted);
+  text-decoration: none;
+  font-size:       0.95rem;
+  font-weight:     500;
+  text-transform:  uppercase;
+  letter-spacing:  1px;
+  transition:      color 0.2s;
+}
+.nav-mobile a:hover { color: var(--cyan); }
+
+
+/* ----------------------------------------------------------------
+   STEP 8 — REUSABLE SECTION UTILITIES
+   Shared classes used in every section
+---------------------------------------------------------------- */
+section {
+  padding: 6rem 4rem;
+}
+
+.section-inner {
+  max-width: 1200px;
+  margin:    0 auto;
+  width:     100%;
+}
+
+/* Small colored label above headings */
+.section-tag {
+  display:        inline-block;
+  font-size:      0.75rem;
+  font-weight:    600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color:          var(--cyan);
+  margin-bottom:  0.6rem;
+}
+
+/* Section heading */
+.section-title {
+  font-family:    var(--font-head);
+  font-size:      clamp(2rem, 4vw, 2.8rem);
+  font-weight:    800;
+  letter-spacing: -1px;
+  line-height:    1.1;
+  margin-bottom:  1rem;
+}
+
+/* Subtitle under heading */
+.section-sub {
+  color:         var(--muted);
+  max-width:     550px;
+  margin-bottom: 3.5rem;
+  font-size:     0.97rem;
+}
+
+/* Cyan → purple gradient underline */
+.divider {
+  width:         50px;
+  height:        3px;
+  background:    linear-gradient(90deg, var(--cyan), var(--purple));
+  border-radius: 2px;
+  margin:        0.8rem 0 3rem;
+}
+.divider-center { margin: 0.8rem auto 3rem; }
+
+/* Accent color for highlighted words */
+.accent { color: var(--cyan); }
+
+/* Shared button styles */
+.btn {
+  display:        inline-flex;
+  align-items:    center;
+  gap:            8px;
+  padding:        0.75rem 1.8rem;
+  border-radius:  6px;
+  font-family:    var(--font-body);
+  font-size:      0.9rem;
+  font-weight:    500;
+  text-decoration: none;
+  cursor:         pointer;
+  border:         none;
+  transition:     all 0.25s;
+}
+
+.btn-primary {
+  background: var(--cyan);
+  color:      #090c10;
+}
+.btn-primary:hover {
+  background:  #33ddff;
+  transform:   translateY(-2px);
+  box-shadow:  0 8px 30px rgba(0, 212, 255, 0.35);
+}
+
+.btn-outline {
+  background: transparent;
+  color:      var(--text);
+  border:     1px solid var(--border);
+}
+.btn-outline:hover {
+  border-color: var(--cyan);
+  color:        var(--cyan);
+  transform:    translateY(-2px);
+}
+
+
+/* ----------------------------------------------------------------
+   STEP 9 — HERO SECTION
+---------------------------------------------------------------- */
+#home {
+  min-height: 100vh;
+  display:    flex;
+  align-items: center;
+  padding:    6rem 4rem 4rem;
+  position:   relative;
+  overflow:   hidden;
+}
+
+/* CSS grid lines in the background */
+#home::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+/* Blurred colored blobs */
+.blob {
+  position:      absolute;
+  border-radius: 50%;
+  filter:        blur(90px);
+  opacity:       0.13;
+  pointer-events: none;
+}
+.blob-1 {
+  width: 600px; height: 600px;
+  background: var(--cyan);
+  top: -200px; left: -100px;
+  animation: drift 12s ease-in-out infinite alternate;
+}
+.blob-2 {
+  width: 500px; height: 500px;
+  background: var(--purple);
+  bottom: -200px; right: -100px;
+  animation: drift 15s ease-in-out infinite alternate-reverse;
+}
+.blob-3 {
+  width: 350px; height: 350px;
+  background: var(--green);
+  top: 30%; left: 40%;
+  animation: drift 10s ease-in-out infinite alternate;
+}
+
+/* Two-column hero layout */
+.hero-inner {
+  max-width:       1200px;
+  margin:          0 auto;
+  width:           100%;
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  gap:             3rem;
+  position:        relative;
+  z-index:         1;
+}
+
+/* ---- LEFT: Text ---- */
+.hero-text { flex: 1; }
+
+/* "Available for…" badge */
+.hero-badge {
+  display:      inline-flex;
+  align-items:  center;
+  gap:          8px;
+  background:   rgba(0, 212, 255, 0.08);
+  border:       1px solid rgba(0, 212, 255, 0.2);
+  border-radius: 100px;
+  padding:      6px 16px;
+  font-size:    0.78rem;
+  font-weight:  500;
+  color:        var(--cyan);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  animation:    fadeUp 0.7s ease both;
+}
+/* Pulsing green dot before the badge text */
+.hero-badge::before {
+  content:       '';
+  width:         6px;
+  height:        6px;
+  background:    var(--green);
+  border-radius: 50%;
+  animation:     pulse 2s infinite;
+}
+
+h1 {
+  font-family:    var(--font-head);
+  font-size:      clamp(2.8rem, 6vw, 5rem);
+  font-weight:    800;
+  line-height:    1.05;
+  letter-spacing: -2px;
+  margin-bottom:  0.5rem;
+  animation:      fadeUp 0.7s 0.1s ease both;
+}
+.name-highlight { color: var(--cyan); }
+
+.tagline {
+  font-size:     clamp(1rem, 2vw, 1.2rem);
+  color:         var(--muted);
+  margin-bottom: 1.5rem;
+  font-weight:   300;
+  animation:     fadeUp 0.7s 0.2s ease both;
+}
+.tagline strong { color: var(--text); font-weight: 500; }
+
+.hero-desc {
+  max-width:     480px;
+  color:         var(--muted);
+  font-size:     0.97rem;
+  margin-bottom: 2.5rem;
+  animation:     fadeUp 0.7s 0.3s ease both;
+}
+
+.hero-btns {
+  display:   flex;
+  gap:       1rem;
+  flex-wrap: wrap;
+  animation: fadeUp 0.7s 0.4s ease both;
+}
+
+/* ---- RIGHT: Avatar ---- */
+.hero-image {
+  flex-shrink: 0;
+  animation:   fadeUp 0.7s 0.5s ease both;
+}
+
+.avatar-wrap {
+  position: relative;
+  width:    280px;
+  height:   280px;
+}
+
+/* The spinning gradient ring around the avatar */
+.avatar-ring {
+  position:      absolute;
+  inset:         -8px;
+  border-radius: 50%;
+  border:        2px solid transparent;
+  background:    linear-gradient(135deg, var(--cyan), var(--purple), var(--green)) border-box;
+  /* Clip so only the border is visible */
+  -webkit-mask:  linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  animation:     spin 8s linear infinite;
+}
+
+/* Initials placeholder for avatar (replace with <img> if you have a photo) */
+.avatar-initials {
+  width:          280px;
+  height:         280px;
+  border-radius:  50%;
+  background:     linear-gradient(135deg, var(--bg3) 0%, #1a2535 100%);
+  display:        flex;
+  align-items:    center;
+  justify-content: center;
+  font-family:    var(--font-head);
+  font-size:      5rem;
+  font-weight:    800;
+  color:          var(--cyan);
+  letter-spacing: -2px;
+}
+
+/* Floating info badges on the avatar */
+.floating-badge {
+  position:      absolute;
+  background:    var(--card);
+  border:        1px solid var(--border);
+  border-radius: 10px;
+  padding:       8px 14px;
+  font-size:     0.78rem;
+  font-weight:   500;
+  color:         var(--text);
+  display:       flex;
+  align-items:   center;
+  gap:           7px;
+}
+.floating-badge i     { color: var(--green); }
+.badge-top    { top: -10px;  right: -30px; animation: float 3s ease-in-out infinite; }
+.badge-bottom { bottom: 10px; left: -40px; animation: float 3s 1.5s ease-in-out infinite; }
+
+
+/* ----------------------------------------------------------------
+   STEP 10 — ABOUT SECTION
+---------------------------------------------------------------- */
+#about { background: var(--bg2); }
+
+.about-grid {
+  display:     grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap:         4rem;
+  align-items: center;
+}
+
+/* Left: decorative box */
+.about-box {
+  width:           100%;
+  aspect-ratio:    4/5;
+  border-radius:   16px;
+  background:      var(--card);
+  border:          1px solid var(--border);
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  font-family:     var(--font-head);
+  font-size:       6rem;
+  font-weight:     800;
+  color:           var(--cyan);
+  position:        relative;
+  overflow:        hidden;
+}
+/* Subtle gradient wash over the box */
+.about-box::after {
+  content:    '';
+  position:   absolute;
+  inset:      0;
+  background: linear-gradient(135deg, rgba(0,212,255,0.06), rgba(124,92,252,0.08));
+}
+
+/* Decorative corner accents */
+.corner-tl, .corner-br {
+  position:      absolute;
+  width:         80px;
+  height:        80px;
+}
+.corner-tl {
+  border-top:  2px solid var(--cyan);
+  border-left: 2px solid var(--cyan);
+  top: -10px; left: -10px;
+  border-radius: 4px 0 0 0;
+}
+.corner-br {
+  border-bottom: 2px solid var(--purple);
+  border-right:  2px solid var(--purple);
+  bottom: -10px; right: -10px;
+  border-radius: 0 0 4px 0;
+}
+
+/* Right: text content */
+.about-text {
+  color:         var(--muted);
+  margin-bottom: 1.5rem;
+  font-size:     0.98rem;
+}
+.about-text strong { color: var(--text); }
+
+/* 2-column info grid */
+.info-grid {
+  display:               grid;
+  grid-template-columns: 1fr 1fr;
+  gap:                   1rem;
+  margin-bottom:         2rem;
+}
+.info-item {
+  background:    var(--card);
+  border:        1px solid var(--border);
+  border-radius: 10px;
+  padding:       1rem 1.2rem;
+}
+.info-label {
+  font-size:      0.72rem;
+  color:          var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom:  3px;
+}
+.info-value     { font-size: 0.92rem; font-weight: 500; }
+.status-open    { color: var(--green); }
+
+/* Stats row */
+.stat-row {
+  display: flex;
+  gap:     1.5rem;
+}
+.stat {
+  flex:          1;
+  text-align:    center;
+  background:    rgba(0,212,255,0.04);
+  border:        1px solid rgba(0,212,255,0.12);
+  border-radius: 10px;
+  padding:       1rem;
+}
+.stat-num {
+  font-family: var(--font-head);
+  font-size:   1.8rem;
+  font-weight: 800;
+  color:       var(--cyan);
+  display:     block;
+}
+.stat-label { font-size: 0.75rem; color: var(--muted); }
+
+
+/* ----------------------------------------------------------------
+   STEP 11 — SKILLS SECTION
+---------------------------------------------------------------- */
+#skills { background: var(--bg); }
+
+.skills-grid {
+  display:               grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap:                   1.2rem;
+}
+
+.skill-card {
+  background:    var(--card);
+  border:        1px solid var(--border);
+  border-radius: 12px;
+  padding:       1.4rem 1.6rem;
+  transition:    all 0.3s;
+}
+.skill-card:hover {
+  border-color: rgba(0, 212, 255, 0.3);
+  transform:    translateY(-3px);
+  box-shadow:   0 12px 40px rgba(0, 212, 255, 0.08);
+}
+
+.skill-header {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  margin-bottom:   1rem;
+}
+.skill-left   { display: flex; align-items: center; gap: 12px; }
+
+.skill-icon {
+  width:           40px;
+  height:          40px;
+  border-radius:   8px;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  font-size:       1.2rem;
+}
+
+/* Per-skill icon color themes */
+.html-icon { background: rgba(228,77,38,0.12);  color: #e44d26; }
+.css-icon  { background: rgba(38,77,228,0.12);  color: #264de4; }
+.js-icon   { background: rgba(247,223,30,0.12); color: #f7df1e; }
+.git-icon  { background: rgba(255,255,255,0.06);color: #fff; }
+.py-icon   { background: rgba(55,118,171,0.12); color: #3776ab; }
+.c-icon    { background: rgba(0,100,200,0.12);  color: #00a4ef; }
+
+.skill-name { font-weight: 600; font-size: 0.95rem; }
+.skill-pct  { font-size: 0.85rem; font-weight: 600; color: var(--cyan); }
+
+/* Gray background track */
+.skill-bar {
+  height:        6px;
+  background:    rgba(255,255,255,0.06);
+  border-radius: 3px;
+  overflow:      hidden;
+}
+
+/* Colored fill — starts at 0, animated by JS */
+.skill-fill {
+  height:        100%;
+  border-radius: 3px;
+  width:         0;            /* JS sets this to data-width% */
+  transition:    width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Per-skill bar gradient colors */
+.html-fill { background: linear-gradient(90deg, #e44d26, #f06529); }
+.css-fill  { background: linear-gradient(90deg, #264de4, #2965f1); }
+.js-fill   { background: linear-gradient(90deg, #c9a800, #f7df1e); }
+.git-fill  { background: linear-gradient(90deg, #555, #aaa); }
+.py-fill   { background: linear-gradient(90deg, #3776ab, #ffd43b); }
+.c-fill    { background: linear-gradient(90deg, #005f99, #00a4ef); }
+
+
+/* ----------------------------------------------------------------
+   STEP 12 — PROJECTS SECTION
+---------------------------------------------------------------- */
+#projects { background: var(--bg2); }
+
+.projects-grid {
+  display:               grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap:                   1.5rem;
+}
+
+.project-card {
+  background:    var(--card);
+  border:        1px solid var(--border);
+  border-radius: 16px;
+  overflow:      hidden;
+  transition:    all 0.3s;
+}
+.project-card:hover {
+  border-color: rgba(0,212,255,0.25);
+  transform:    translateY(-5px);
+  box-shadow:   0 20px 50px rgba(0,0,0,0.4);
+}
+
+/* Project image / visual area */
+.project-img {
+  height:          200px;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  position:        relative;
+  overflow:        hidden;
+}
+/* Fade from image area into card body */
+.project-img::after {
+  content:    '';
+  position:   absolute;
+  inset:      0;
+  background: linear-gradient(to bottom, transparent 50%, var(--card));
+}
+
+/* Individual project background gradients */
+.proj-bg-1 { background: linear-gradient(135deg, #0d1117, #131c27); }
+.proj-bg-2 { background: linear-gradient(135deg, #0a1628, #132040); }
+.proj-bg-3 { background: linear-gradient(135deg, #0d1a10, #122018); }
+
+.proj-emoji {
+  font-size: 3.5rem;
+  position:  relative;
+  z-index:   1;
+}
+
+.project-body { padding: 1.5rem; }
+
+/* Technology tags */
+.project-tags {
+  display:       flex;
+  flex-wrap:     wrap;
+  gap:           6px;
+  margin-bottom: 0.8rem;
+}
+.tag {
+  font-size:      0.7rem;
+  font-weight:    600;
+  letter-spacing: 0.5px;
+  padding:        3px 10px;
+  border-radius:  100px;
+  text-transform: uppercase;
+}
+.tag-cyan   { background: rgba(0,212,255,0.08);  border: 1px solid rgba(0,212,255,0.15);  color: var(--cyan); }
+.tag-purple { background: rgba(124,92,252,0.08); border: 1px solid rgba(124,92,252,0.2);  color: var(--purple); }
+.tag-green  { background: rgba(57,255,142,0.08); border: 1px solid rgba(57,255,142,0.2);  color: var(--green); }
+
+.project-title {
+  font-family:   var(--font-head);
+  font-size:     1.15rem;
+  font-weight:   700;
+  margin-bottom: 0.6rem;
+}
+.project-desc {
+  color:         var(--muted);
+  font-size:     0.9rem;
+  margin-bottom: 1.2rem;
+  line-height:   1.6;
+}
+.project-links { display: flex; gap: 0.8rem; }
+
+.proj-link {
+  display:         inline-flex;
+  align-items:     center;
+  gap:             6px;
+  font-size:       0.82rem;
+  font-weight:     500;
+  color:           var(--muted);
+  text-decoration: none;
+  border:          1px solid var(--border);
+  padding:         6px 14px;
+  border-radius:   6px;
+  transition:      all 0.2s;
+}
+.proj-link:hover { color: var(--cyan); border-color: var(--cyan); }
+
+
+/* ----------------------------------------------------------------
+   STEP 13 — RESUME SECTION
+---------------------------------------------------------------- */
+#resume { background: var(--bg); }
+
+.resume-center { text-align: center; }
+
+.resume-card {
+  background:    var(--card);
+  border:        1px solid var(--border);
+  border-radius: 20px;
+  padding:       4rem 2rem;
+  max-width:     600px;
+  margin:        0 auto;
+  position:      relative;
+  overflow:      hidden;
+}
+/* Decorative radial glow in top-right corner */
+.resume-card::before {
+  content:    '';
+  position:   absolute;
+  top: -60px; right: -60px;
+  width:      200px;
+  height:     200px;
+  background: radial-gradient(circle, rgba(0,212,255,0.12), transparent 70%);
+  pointer-events: none;
+}
+
+.resume-icon {
+  width:           80px;
+  height:          80px;
+  background:      rgba(0,212,255,0.08);
+  border:          1px solid rgba(0,212,255,0.2);
+  border-radius:   18px;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  font-size:       2rem;
+  color:           var(--cyan);
+  margin:          0 auto 1.5rem;
+}
+.resume-title  { font-family: var(--font-head); font-size: 1.6rem; font-weight: 800; margin-bottom: 0.8rem; }
+.resume-desc   { color: var(--muted); margin-bottom: 2rem; font-size: 0.95rem; }
+
+.resume-highlights {
+  display:         flex;
+  justify-content: center;
+  gap:             1.5rem;
+  margin-bottom:   2.5rem;
+  flex-wrap:       wrap;
+}
+.resume-hl {
+  display:    inline-flex;
+  align-items: center;
+  gap:        6px;
+  font-size:  0.85rem;
+  color:      var(--muted);
+}
+.resume-hl i { color: var(--green); }
+
+.resume-btn { margin: 0 auto; }
+
+
+/* ----------------------------------------------------------------
+   STEP 14 — CONTACT SECTION
+---------------------------------------------------------------- */
+#contact { background: var(--bg2); }
+
+.contact-grid {
+  display:               grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap:                   4rem;
+  align-items:           start;
+}
+
+/* Left: info */
+.contact-info-title { font-family: var(--font-head); font-size: 1.4rem; font-weight: 700; margin-bottom: 0.8rem; }
+.contact-info-desc  { color: var(--muted); font-size: 0.92rem; margin-bottom: 2rem; }
+
+.contact-items { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
+
+.contact-item {
+  display:     flex;
+  align-items: center;
+  gap:         1rem;
+}
+/* Blue icon box */
+.c-icon-box {
+  width:           44px;
+  height:          44px;
+  border-radius:   10px;
+  background:      rgba(0,212,255,0.07);
+  border:          1px solid rgba(0,212,255,0.15);
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  color:           var(--cyan);
+  font-size:       1rem;
+  flex-shrink:     0;
+}
+.ci-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+.ci-value { font-size: 0.9rem; font-weight: 500; }
+
+/* Social icon buttons */
+.social-row { display: flex; gap: 0.8rem; }
+.social-btn {
+  width:           44px;
+  height:          44px;
+  border-radius:   10px;
+  background:      var(--card);
+  border:          1px solid var(--border);
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  color:           var(--muted);
+  font-size:       1.1rem;
+  text-decoration: none;
+  transition:      all 0.2s;
+}
+.social-btn:hover { color: var(--cyan); border-color: var(--cyan); transform: translateY(-3px); }
+
+/* Right: form card */
+.contact-form-wrap {
+  background:    var(--card);
+  border:        1px solid var(--border);
+  border-radius: 16px;
+  padding:       2rem;
+}
+
+/* Two equal columns for Name + Email */
+.form-row {
+  display:               grid;
+  grid-template-columns: 1fr 1fr;
+  gap:                   1rem;
+}
+.form-group { margin-bottom: 1rem; }
+
+.form-group label {
+  display:        block;
+  font-size:      0.8rem;
+  font-weight:    500;
+  color:          var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom:  6px;
+}
+
+.form-group input,
+.form-group textarea {
+  width:       100%;
+  background:  var(--bg3);
+  border:      1px solid var(--border);
+  border-radius: 8px;
+  padding:     0.75rem 1rem;
+  color:       var(--text);
+  font-family: var(--font-body);
+  font-size:   0.92rem;
+  transition:  all 0.2s;
+  outline:     none;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--cyan);
+  box-shadow:   0 0 0 3px rgba(0,212,255,0.1);
+}
+.form-group textarea { resize: vertical; min-height: 120px; }
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: var(--muted); }
+
+/* Full-width submit button */
+.btn-submit {
+  width:           100%;
+  padding:         0.9rem;
+  background:      linear-gradient(135deg, var(--cyan), var(--cyan2));
+  color:           #090c10;
+  border:          none;
+  border-radius:   8px;
+  font-family:     var(--font-body);
+  font-size:       0.95rem;
+  font-weight:     600;
+  cursor:          pointer;
+  transition:      all 0.25s;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  gap:             8px;
+}
+.btn-submit:hover {
+  opacity:    0.9;
+  transform:  translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0,212,255,0.3);
+}
+
+/* Success message (shown after form submit) */
+.form-success {
+  display:    none;         /* JS sets display:block */
+  text-align: center;
+  padding:    3rem 1rem;
+  color:      var(--green);
+  font-size:  1.05rem;
+  font-weight: 500;
+}
+.form-success i { font-size: 3rem; display: block; margin-bottom: 1rem; }
+
+
+/* ----------------------------------------------------------------
+   STEP 15 — FOOTER
+---------------------------------------------------------------- */
+footer {
+  text-align:   center;
+  padding:      2rem 4rem;
+  border-top:   1px solid var(--border);
+  color:        var(--muted);
+  font-size:    0.85rem;
+}
+.footer-accent { color: var(--cyan); }
+
+
+/* ----------------------------------------------------------------
+   STEP 16 — SCROLL REVEAL ANIMATION
+   Elements start invisible/shifted down.
+   JS adds class "visible" when they enter the viewport.
+---------------------------------------------------------------- */
+.reveal {
+  opacity:    0;
+  transform:  translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity:   1;
+  transform: translateY(0);
+}
+
+
+/* ----------------------------------------------------------------
+   STEP 17 — RESPONSIVE / MOBILE STYLES
+   Adjustments for screens narrower than 900px
+---------------------------------------------------------------- */
+@media (max-width: 900px) {
+
+  /* Shrink nav padding, hide desktop links, show hamburger */
+  #navbar        { padding: 1rem 1.5rem; }
+  .nav-links     { display: none; }
+  .hamburger     { display: flex; }
+
+  /* Reduce section padding on mobile */
+  #home, section { padding: 5rem 1.5rem 3rem; }
+
+  /* Stack hero vertically (avatar on top, text below) */
+  .hero-inner {
+    flex-direction: column-reverse;
+    text-align:     center;
+  }
+  .hero-btns  { justify-content: center; }
+  .hero-desc  { margin: 0 auto 2rem; }
+
+  /* Shrink avatar */
+  .avatar-wrap    { width: 200px; height: 200px; }
+  .avatar-initials{ width: 200px; height: 200px; font-size: 3.5rem; }
+  .avatar-ring    { display: none; }   /* hide on mobile */
+  .floating-badge { display: none; }   /* hide floating badges */
+
+  /* Stack about, contact grids to single column */
+  .about-grid, .contact-grid { grid-template-columns: 1fr; }
+
+  /* Hide the decorative box on mobile */
+  .about-img-wrap { display: none; }
+
+  /* Stack Name/Email fields vertically */
+  .form-row { grid-template-columns: 1fr; }
+
+  /* Single-column projects and skills */
+  .projects-grid { grid-template-columns: 1fr; }
+  .skills-grid   { grid-template-columns: 1fr; }
+
+  /* Footer */
+  footer { padding: 2rem 1.5rem; }
+}
+
+@media (max-width: 500px) {
+  h1             { letter-spacing: -1px; }
+  .stat-row      { flex-wrap: wrap; }
+  .info-grid     { grid-template-columns: 1fr; }
+  .resume-highlights { gap: 1rem; }
+}

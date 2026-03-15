@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================================
+       STEP 1 — HEAD SETUP
+       Meta tags, title, Google Fonts, Font Awesome, CSS link
+  ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aviraj Kumar | Portfolio</title>
+
+  <!-- Fonts: Syne = headings | DM Sans = body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- Our stylesheet -->
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ============================================================
+       STEP 2 — NAVIGATION BAR
+       Fixed top bar: logo + desktop links + mobile hamburger
+  ============================================================ -->
+  <nav id="navbar">
+    <div class="nav-logo">Aviraj<span>.</span></div>
+
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#resume">Resume</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile dropdown nav (toggled by JS) -->
+  <div class="nav-mobile" id="navMobile">
+    <a href="#home"     onclick="closeMenu()">Home</a>
+    <a href="#about"    onclick="closeMenu()">About</a>
+    <a href="#skills"   onclick="closeMenu()">Skills</a>
+    <a href="#projects" onclick="closeMenu()">Projects</a>
+    <a href="#resume"   onclick="closeMenu()">Resume</a>
+    <a href="#contact"  onclick="closeMenu()">Contact</a>
+  </div>
+
+
+  <!-- ============================================================
+       STEP 3 — HERO / HOME SECTION
+       Background blobs + grid, name, tagline, buttons, avatar
+  ============================================================ -->
+  <section id="home">
+    <!-- Decorative blurred background blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="hero-inner">
+
+      <!-- LEFT: Text -->
+      <div class="hero-text">
+        <div class="hero-badge">Available for Internships &amp; Projects</div>
+        <h1>Aviraj<br><span class="name-highlight">Kumar</span></h1>
+        <p class="tagline"><strong>BCA Student</strong> | Aspiring Software Developer</p>
+        <p class="hero-desc">
+          Building clean, functional software and web experiences.
+          Passionate about turning ideas into reality through code.
+        </p>
+        <div class="hero-btns">
+          <a href="#projects" class="btn btn-primary"><i class="fas fa-code"></i> View Projects</a>
+          <a href="#contact"  class="btn btn-outline"><i class="fas fa-envelope"></i> Contact Me</a>
+        </div>
+      </div>
+
+      <!-- RIGHT: Avatar -->
+      <div class="hero-image">
+        <div class="avatar-wrap">
+          <div class="avatar-ring"></div>
+          <div class="avatar-initials">AK</div>
+          <!-- Replace avatar-initials with an <img> tag if you have a photo -->
+          <div class="floating-badge badge-top"><i class="fas fa-check-circle"></i> BCA Student</div>
+          <div class="floating-badge badge-bottom"><i class="fas fa-code"></i> Web Dev</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       STEP 4 — ABOUT SECTION
+       Decorative box + bio text + info grid + stats
+  ============================================================ -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="about-grid reveal">
+
+        <!-- Visual box (hidden on small screens) -->
+        <div class="about-img-wrap">
+          <div class="about-box">
+            AK
+            <div class="corner-tl"></div>
+            <div class="corner-br"></div>
+          </div>
+        </div>
+
+        <!-- Content -->
+        <div class="about-info">
+          <span class="section-tag">About Me</span>
+          <h2 class="section-title">Crafting Code with <span class="accent">Purpose</span></h2>
+          <div class="divider"></div>
+
+          <p class="about-text">
+            Hi! I'm <strong>Aviraj Kumar</strong>, a passionate BCA student on a mission to
+            build meaningful software. I love the intersection of <strong>web development</strong>,
+            <strong>software engineering</strong>, and <strong>new technologies</strong>.
+          </p>
+          <p class="about-text">
+            From pixel-perfect frontends to AI-powered experiments, I'm always chasing the next
+            challenge. Clean code, continuous learning, building things that matter.
+          </p>
+
+          <div class="info-grid">
+            <div class="info-item">
+              <div class="info-label">Degree</div>
+              <div class="info-value">Bachelor of Computer Applications</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Focus</div>
+              <div class="info-value">Web &amp; Software Development</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Location</div>
+              <div class="info-value">India</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Status</div>
+              <div class="info-value status-open">● Open to Opportunities</div>
+            </div>
+          </div>
+
+          <div class="stat-row">
+            <div class="stat"><span class="stat-num">5+</span><div class="stat-label">Projects</div></div>
+            <div class="stat"><span class="stat-num">3+</span><div class="stat-label">Technologies</div></div>
+            <div class="stat"><span class="stat-num">1+</span><div class="stat-label">Year Coding</div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       STEP 5 — SKILLS SECTION
+       Skill cards with icons + animated progress bars
+       data-width attribute is read by JavaScript to set bar width
+  ============================================================ -->
+  <section id="skills">
+    <div class="section-inner">
+      <div class="reveal">
+        <span class="section-tag">Skills</span>
+        <h2 class="section-title">What I Work With</h2>
+        <div class="divider"></div>
+        <p class="section-sub">A growing toolkit of technologies I use to build and ship projects.</p>
+      </div>
+
+      <div class="skills-grid reveal">
+
+        <div class="skill-card">
+          <div class="skill-header">
+            <div class="skill-left">
+              <div class="skill-icon html-icon"><i class="fab fa-html5"></i></div>
+              <span class="skill-name">HTML5</span>
+            </div>
+            <span class="skill-pct">90%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-fill html-fill" data-width="90"></div>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-header">
+            <div class="skill-left">
+              <div class="skill-icon css-icon"><i class="fab fa-css3-alt"></i></div>
+              <span class="skill-name">CSS3</span>
+            </div>
+            <span class="skill-pct">85%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-fill css-fill" data-width="85"></div>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-header">
+            <div class="skill-left">
+              <div class="skill-icon js-icon"><i class="fab fa-js-square"></i></div>
+              <span class="skill-name">JavaScript</span>
+            </div>
+            <span class="skill-pct">75%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-fill js-fill" data-width="75"></div>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-header">
+            <div class="skill-left">
+              <div class="skill-icon git-icon"><i class="fab fa-github"></i></div>
+              <span class="skill-name">Git &amp; GitHub</span>
+            </div>
+            <span class="skill-pct">80%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-fill git-fill" data-width="80"></div>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-header">
+            <div class="skill-left">
+              <div class="skill-icon py-icon"><i class="fab fa-python"></i></div>
+              <span class="skill-name">Python (Basics)</span>
+            </div>
+            <span class="skill-pct">65%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-fill py-fill" data-width="65"></div>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-header">
+            <div class="skill-left">
+              <div class="skill-icon c-icon"><i class="fas fa-terminal"></i></div>
+              <span class="skill-name">C Programming</span>
+            </div>
+            <span class="skill-pct">70%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-fill c-fill" data-width="70"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       STEP 6 — PROJECTS SECTION
+       Cards: image area + tags + title + description + links
+  ============================================================ -->
+  <section id="projects">
+    <div class="section-inner">
+      <div class="reveal">
+        <span class="section-tag">Projects</span>
+        <h2 class="section-title">Things I've <span class="accent">Built</span></h2>
+        <div class="divider"></div>
+        <p class="section-sub">A selection of projects — each one taught me something new.</p>
+      </div>
+
+      <div class="projects-grid reveal">
+
+        <div class="project-card">
+          <div class="project-img proj-bg-1"><span class="proj-emoji">🌐</span></div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag tag-cyan">HTML</span>
+              <span class="tag tag-cyan">CSS</span>
+              <span class="tag tag-cyan">JavaScript</span>
+            </div>
+            <h3 class="project-title">Personal Portfolio Website</h3>
+            <p class="project-desc">
+              Fully responsive portfolio built from scratch to showcase skills, projects
+              and contact info. Features smooth animations and modern dark theme.
+            </p>
+            <div class="project-links">
+              <a href="https://github.com/kd6424769-sketch" target="_blank" class="proj-link">
+                <i class="fab fa-github"></i> GitHub
+              </a>
+              <a href="#" class="proj-link"><i class="fas fa-external-link-alt"></i> Live</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-img proj-bg-2"><span class="proj-emoji">🏠</span></div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag tag-purple">AI</span>
+              <span class="tag tag-cyan">JavaScript</span>
+              <span class="tag tag-green">API</span>
+            </div>
+            <h3 class="project-title">AI House Visualizer</h3>
+            <p class="project-desc">
+              AI-powered tool for visualizing house designs using generative AI.
+              Input room preferences and generate realistic design concepts instantly.
+            </p>
+            <div class="project-links">
+              <a href="https://github.com/kd6424769-sketch" target="_blank" class="proj-link">
+                <i class="fab fa-github"></i> GitHub
+              </a>
+              <a href="#" class="proj-link"><i class="fas fa-external-link-alt"></i> Demo</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-img proj-bg-3"><span class="proj-emoji">🎓</span></div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag tag-green">Academic</span>
+              <span class="tag tag-cyan">HTML</span>
+              <span class="tag tag-cyan">CSS</span>
+            </div>
+            <h3 class="project-title">College Projects Collection</h3>
+            <p class="project-desc">
+              Academic mini-projects: student record system, calculator app, and
+              inventory manager — built during BCA coursework.
+            </p>
+            <div class="project-links">
+              <a href="https://github.com/kd6424769-sketch" target="_blank" class="proj-link">
+                <i class="fab fa-github"></i> GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       STEP 7 — RESUME SECTION
+       Centered card with icon, highlights, download button
+  ============================================================ -->
+  <section id="resume">
+    <div class="section-inner resume-center">
+      <div class="reveal">
+        <span class="section-tag">Resume</span>
+        <h2 class="section-title">Download My <span class="accent">Resume</span></h2>
+        <div class="divider divider-center"></div>
+      </div>
+
+      <div class="resume-card reveal">
+        <div class="resume-icon"><i class="fas fa-file-alt"></i></div>
+        <h3 class="resume-title">Aviraj Kumar — CV</h3>
+        <p class="resume-desc">
+          Covers my education, technical skills, projects and experience as a BCA student.
+        </p>
+        <div class="resume-highlights">
+          <span class="resume-hl"><i class="fas fa-check-circle"></i> Education</span>
+          <span class="resume-hl"><i class="fas fa-check-circle"></i> Skills</span>
+          <span class="resume-hl"><i class="fas fa-check-circle"></i> Projects</span>
+          <span class="resume-hl"><i class="fas fa-check-circle"></i> Certifications</span>
+        </div>
+        <!-- Update href to actual PDF file path -->
+        <a href="https://docs.google.com/document/d/1Iy03YYOpzIwIJTD1Yl7o4TqNGZUDlbRn/edit?usp=drivesdk&ouid=113062908778878057422&rtpof=true&sd=true" download class="btn btn-primary resume-btn">
+          <i class="fas fa-download"></i> Download Resume (PDF)
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       STEP 8 — CONTACT SECTION
+       Left: info + social links | Right: form (Name, Email, Mobile, Message)
+  ============================================================ -->
+  <section id="contact">
+    <div class="section-inner">
+      <div class="reveal">
+        <span class="section-tag">Contact</span>
+        <h2 class="section-title">Let's <span class="accent">Connect</span></h2>
+        <div class="divider"></div>
+        <p class="section-sub">Internship, project idea, or just want to say hi? I'd love to hear from you.</p>
+      </div>
+
+      <div class="contact-grid reveal">
+
+        <!-- LEFT: Contact info -->
+        <div class="contact-info">
+          <h3 class="contact-info-title">Get In Touch</h3>
+          <p class="contact-info-desc">
+            Currently looking for internship and freelance opportunities.
+            I'll try my best to get back to you!
+          </p>
+          <div class="contact-items">
+            <div class="contact-item">
+              <div class="c-icon-box"><i class="fas fa-envelope"></i></div>
+              <div>
+                <div class="ci-label">Email</div>
+                <div class="ci-value">kd6424769@gmail.com</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="c-icon-box"><i class="fas fa-map-marker-alt"></i></div>
+              <div>
+                <div class="ci-label">Location</div>
+                <div class="ci-value">India</div>
+              </div>
+            </div>
+            <div class="contact-items">
+             <div class="c-icon-box"><i class="fas fa-phone-alt"></i></div>
+             <div>
+             <div class="ci-label">Mobile</div>
+               <div class="ci-value">+91 8434461730</div>
+              </div>
+              </div>
+            <div class="contact-item">
+              <div class="c-icon-box"><i class="fas fa-graduation-cap"></i></div>
+              <div>
+                <div class="ci-label">Education</div>
+                <div class="ci-value">BCA — Computer Applications</div>
+              </div>
+            </div>
+          </div>
+          <div class="social-row">
+            <a href="https://github.com/kd6424769-sketch" target="_blank" class="social-btn" title="GitHub">
+              <i class="fab fa-github"></i>
+          </a>
+            <a href="mailto:kd6424769@gmail.com" class="social-btn" title="Email">
+              <i class="fas fa-envelope"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- RIGHT: Form -->
+        <div class="contact-form-wrap">
+
+          <!-- Success state (hidden by default) -->
+          <div id="formSuccess" class="form-success">
+            <i class="fas fa-check-circle"></i>
+            <p>Message sent! I'll get back to you soon 🚀</p>
+          </div>
+
+          <!-- Form fields -->
+          <div id="formBody">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fname">Name</label>
+                <input type="text" id="fname" placeholder="Your full name" />
+              </div>
+              <div class="form-group">
+                <label for="femail">Email</label>
+                <input type="email" id="femail" placeholder="your@email.com" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="fmobile">Mobile Number</label>
+              <input type="tel" id="fmobile" placeholder="+91 98765 43210" />
+            </div>
+            <div class="form-group">
+              <label for="fmessage">Message</label>
+              <textarea id="fmessage" placeholder="Tell me about your project or just say hi..."></textarea>
+            </div>
+            <button type="button" class="btn-submit" onclick="submitForm()">
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       STEP 9 — FOOTER
+  ============================================================ -->
+  <footer>
+    <p>
+      Designed &amp; Built by <span class="footer-accent">Aviraj Kumar</span>
+      &nbsp;·&nbsp; 2025 &nbsp;·&nbsp; All rights reserved
+    </p>
+  </footer>
+
+  <!-- STEP 10 — JS file linked at bottom of body -->
+  <script src="script.js"></script>
+
+</body>
+</html>
